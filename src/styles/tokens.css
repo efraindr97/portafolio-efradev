@@ -1,0 +1,296 @@
+/* ==========================================================================
+   EfrainDev Design System — Semantic Design Tokens (OKLCH + light-dark())
+   WCAG AA+ contrast verified across Light & Dark modes.
+   Modern Web Guidance compliant: reactive color-scheme, native dialog,
+   scroll-driven reveals (opt-in motion), forced-colors support.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* ------------------------------------------------------------------------
+     1. Semantic Color Palette (Tinted neutrals + Fuchsia + Electric Blue)
+     No pure #000000 black and no untinted flat grays.
+     ------------------------------------------------------------------------ */
+
+  /* Surfaces */
+  --bg-canvas: light-dark(oklch(0.98 0.006 270), oklch(0.13 0.018 268));
+  --bg-surface: light-dark(oklch(0.995 0.004 270), oklch(0.17 0.02 268));
+  --bg-elevated: light-dark(oklch(1 0.003 270), oklch(0.21 0.022 268));
+  --bg-subtle: light-dark(oklch(0.945 0.01 270), oklch(0.205 0.022 268));
+  --bg-glass: light-dark(
+    oklch(0.985 0.006 270 / 0.78),
+    oklch(0.155 0.02 268 / 0.76)
+  );
+  --backdrop-scrim: light-dark(
+    oklch(0.18 0.028 270 / 0.45),
+    oklch(0.08 0.02 268 / 0.72)
+  );
+
+  /* Ink / Typography */
+  --text-primary: light-dark(oklch(0.19 0.024 270), oklch(0.96 0.008 268));
+  --text-secondary: light-dark(oklch(0.36 0.026 270), oklch(0.80 0.016 268));
+  --text-muted: light-dark(oklch(0.43 0.024 270), oklch(0.68 0.018 268));
+
+  /* Borders */
+  --border-subtle: light-dark(oklch(0.85 0.016 270), oklch(0.285 0.024 268));
+  --border-strong: light-dark(oklch(0.55 0.024 270), oklch(0.52 0.026 268));
+
+  /* Brand — Fuchsia */
+  --brand-fuchsia: light-dark(oklch(0.50 0.22 346), oklch(0.67 0.26 346));
+  --brand-fuchsia-hover: light-dark(oklch(0.45 0.22 346), oklch(0.73 0.25 346));
+  --brand-fuchsia-fg: light-dark(oklch(0.99 0.005 346), oklch(0.12 0.024 275));
+  --brand-fuchsia-soft: light-dark(oklch(0.94 0.042 346), oklch(0.23 0.072 346));
+  --brand-fuchsia-text: light-dark(oklch(0.44 0.21 346), oklch(0.76 0.22 346));
+
+  /* Brand — Electric Blue */
+  --brand-electric: light-dark(oklch(0.47 0.16 235), oklch(0.76 0.17 220));
+  --brand-electric-hover: light-dark(oklch(0.42 0.16 235), oklch(0.81 0.16 220));
+  --brand-electric-fg: light-dark(oklch(0.99 0.005 235), oklch(0.13 0.024 255));
+  --brand-electric-soft: light-dark(oklch(0.94 0.032 230), oklch(0.23 0.056 230));
+  --brand-electric-text: light-dark(oklch(0.43 0.15 235), oklch(0.79 0.16 218));
+
+  /* Semantic Feedback States (WCAG AA >= 4.5:1) */
+  --state-success: light-dark(oklch(0.45 0.14 152), oklch(0.75 0.16 154));
+  --state-success-bg: light-dark(oklch(0.94 0.035 152), oklch(0.22 0.05 154));
+  --state-error: light-dark(oklch(0.48 0.20 22), oklch(0.72 0.19 20));
+  --state-error-bg: light-dark(oklch(0.94 0.035 22), oklch(0.23 0.065 20));
+  --state-warning: light-dark(oklch(0.46 0.14 70), oklch(0.80 0.15 80));
+  --state-warning-bg: light-dark(oklch(0.95 0.04 78), oklch(0.24 0.05 78));
+
+  /* Focus Ring */
+  --focus-ring: light-dark(oklch(0.50 0.22 346), oklch(0.78 0.17 218));
+
+  /* ------------------------------------------------------------------------
+     2. Typography & Fluid Scale
+     ------------------------------------------------------------------------ */
+  --font-display: "Bitcount Grid Double", monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+
+  --text-hero: clamp(1.875rem, 5vw + 0.75rem, 4.5rem);
+  --text-h2: clamp(1.75rem, 3vw + 0.75rem, 2.75rem);
+  --text-h3: clamp(1.25rem, 1.4vw + 0.75rem, 1.625rem);
+  --text-body: clamp(0.975rem, 0.35vw + 0.9rem, 1.0625rem);
+  --text-sm: clamp(0.84rem, 0.2vw + 0.8rem, 0.875rem);
+  --text-xs: 0.75rem;
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.6;
+  --tracking-tight: -0.025em;
+  --tracking-wide: 0.04em;
+
+  /* ------------------------------------------------------------------------
+     3. 8px Spacing Grid (--space-1 = 8px through --space-16 = 128px)
+     ------------------------------------------------------------------------ */
+  --space-0-5: 0.25rem; /* 4px micro optical nudge */
+  --space-1: 0.5rem;    /* 8px */
+  --space-2: 1rem;      /* 16px */
+  --space-3: 1.5rem;    /* 24px */
+  --space-4: 2rem;      /* 32px */
+  --space-5: 2.5rem;    /* 40px */
+  --space-6: 3rem;      /* 48px */
+  --space-7: 3.5rem;    /* 56px */
+  --space-8: 4rem;      /* 64px */
+  --space-9: 4.5rem;    /* 72px */
+  --space-10: 5rem;     /* 80px */
+  --space-11: 5.5rem;   /* 88px */
+  --space-12: 6rem;     /* 96px */
+  --space-13: 6.5rem;   /* 104px */
+  --space-14: 7rem;     /* 112px */
+  --space-15: 7.5rem;   /* 120px */
+  --space-16: 8rem;     /* 128px */
+
+  /* ------------------------------------------------------------------------
+     4. Border Radii
+     ------------------------------------------------------------------------ */
+  --radius-sm: 0.375rem;  /* 6px */
+  --radius-md: 0.625rem;  /* 10px */
+  --radius-lg: 0.875rem;  /* 14px */
+  --radius-xl: 1.25rem;   /* 20px */
+  --radius-2xl: 1.75rem;  /* 28px */
+  --radius-pill: 9999px;
+
+  /* ------------------------------------------------------------------------
+     5. Layered Tinted Shadows (Light & Dark via light-dark() color tokens)
+     ------------------------------------------------------------------------ */
+  --shadow-color-near: light-dark(
+    oklch(0.22 0.03 270 / 0.08),
+    oklch(0.05 0.02 268 / 0.44)
+  );
+  --shadow-color-far: light-dark(
+    oklch(0.22 0.03 270 / 0.06),
+    oklch(0.05 0.02 268 / 0.34)
+  );
+  --shadow-color-fuchsia: light-dark(
+    oklch(0.50 0.22 346 / 0.28),
+    oklch(0.67 0.26 346 / 0.38)
+  );
+  --shadow-color-electric: light-dark(
+    oklch(0.47 0.16 235 / 0.26),
+    oklch(0.76 0.17 220 / 0.34)
+  );
+
+  --shadow-sm: 0 1px 2px var(--shadow-color-near),
+    0 2px 8px var(--shadow-color-far);
+  --shadow-md: 0 4px 12px -2px var(--shadow-color-near),
+    0 12px 28px -6px var(--shadow-color-far);
+  --shadow-lg: 0 12px 28px -6px var(--shadow-color-near),
+    0 26px 52px -12px var(--shadow-color-far);
+  --shadow-glow-fuchsia: 0 8px 26px -6px var(--shadow-color-fuchsia);
+  --shadow-glow-electric: 0 8px 26px -6px var(--shadow-color-electric);
+
+  /* ------------------------------------------------------------------------
+     6. Motion Curves & Durations
+     ------------------------------------------------------------------------ */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+}
+
+/* ==========================================================================
+   Accessibility Foundations (Modern Web Guidance)
+   ========================================================================== */
+
+/* Skip-link friendly visually-hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* High-contrast global focus-visible indicator */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Native <dialog:modal> — isolate scroll without locking body */
+dialog:modal {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  max-height: min(88dvh, 46rem);
+  max-width: min(92vw, 48rem);
+  overscroll-behavior: contain;
+  padding: 0;
+}
+
+dialog::backdrop {
+  background-color: var(--backdrop-scrim);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog:modal {
+    transition:
+      opacity var(--duration-base) var(--ease-out-expo),
+      translate var(--duration-base) var(--ease-out-expo),
+      overlay var(--duration-base) allow-discrete,
+      display var(--duration-base) allow-discrete;
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+
+  dialog::backdrop {
+    transition:
+      opacity var(--duration-base) var(--ease-out-expo),
+      overlay var(--duration-base) allow-discrete,
+      display var(--duration-base) allow-discrete;
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+/* ==========================================================================
+   Scroll-Driven Reveal Animations (Opt-in Motion, Compositor-Only)
+   ========================================================================== */
+
+@keyframes wm-scroll-reveal {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .scroll-reveal {
+      animation: wm-scroll-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+/* ==========================================================================
+   Forced Colors / Windows High Contrast Mode
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  :root {
+    --bg-canvas: Canvas;
+    --bg-surface: Canvas;
+    --bg-elevated: Canvas;
+    --bg-subtle: Canvas;
+    --bg-glass: Canvas;
+    --text-primary: CanvasText;
+    --text-secondary: CanvasText;
+    --text-muted: CanvasText;
+    --border-subtle: CanvasText;
+    --border-strong: CanvasText;
+    --brand-fuchsia: Highlight;
+    --brand-fuchsia-fg: HighlightText;
+    --brand-fuchsia-text: Highlight;
+    --brand-electric: Highlight;
+    --brand-electric-fg: HighlightText;
+    --brand-electric-text: Highlight;
+    --focus-ring: Highlight;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-glow-fuchsia: none;
+    --shadow-glow-electric: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+
+  dialog:modal {
+    border: 2px solid CanvasText;
+  }
+}

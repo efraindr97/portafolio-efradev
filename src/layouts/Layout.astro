@@ -1,0 +1,84 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'EfrainDev — FullStack Developer | Astro, React, TypeScript & Web 3D',
+  description = 'Portafolio de EfrainDev, desarrollador FullStack en Madrid especializado en Astro, React, TypeScript, PHP, SQL e interfaces 3D rápidas y accesibles.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (() => {
+        const applyStoredColorScheme = () => {
+          try {
+            const stored = localStorage.getItem('color-scheme');
+            const meta = document.querySelector('meta[name="color-scheme"]');
+            if (!meta) return;
+            if (stored === 'dark' || stored === 'light') {
+              meta.setAttribute('content', stored);
+            } else {
+              meta.setAttribute('content', 'light dark');
+            }
+          } catch {}
+        };
+
+        applyStoredColorScheme();
+        document.addEventListener('astro:after-swap', applyStoredColorScheme);
+      })();
+    </script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="EfrainDev" />
+    <meta name="theme-color" content="#f8f8fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101222" media="(prefers-color-scheme: dark)" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="EfrainDev" />
+
+    <!-- Twitter / Social -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Favicon SVG Fuchsia / Electric Blue -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts: Bitcount Grid Double + Plus Jakarta Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+
+    <ClientRouter />
+  </head>
+
+  <body class="relative min-h-dvh bg-canvas text-ink antialiased">
+    <a
+      href="#main-content"
+      class="visually-hidden fixed top-4 left-4 z-[100] rounded-xl bg-[var(--brand-fuchsia)] px-4 py-2.5 text-sm font-semibold text-[var(--brand-fuchsia-fg)] shadow-lg"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <slot />
+  </body>
+</html>

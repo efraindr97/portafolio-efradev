@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* ==========================================================================
+   Tailwind CSS v4 @theme Mapping — Semantic Tokens & Typography
+   ========================================================================== */
+
+@theme {
+  /* Fonts */
+  --font-display: "Bitcount Grid Double", monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+
+  /* Semantic Colors */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-subtle: var(--bg-subtle);
+  --color-glass: var(--bg-glass);
+
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-brand-fuchsia: var(--brand-fuchsia);
+  --color-brand-fuchsia-hover: var(--brand-fuchsia-hover);
+  --color-brand-fuchsia-fg: var(--brand-fuchsia-fg);
+  --color-brand-fuchsia-soft: var(--brand-fuchsia-soft);
+  --color-brand-fuchsia-text: var(--brand-fuchsia-text);
+
+  --color-brand-electric: var(--brand-electric);
+  --color-brand-electric-hover: var(--brand-electric-hover);
+  --color-brand-electric-fg: var(--brand-electric-fg);
+  --color-brand-electric-soft: var(--brand-electric-soft);
+  --color-brand-electric-text: var(--brand-electric-text);
+
+  --color-state-success: var(--state-success);
+  --color-state-success-bg: var(--state-success-bg);
+  --color-state-error: var(--state-error);
+  --color-state-error-bg: var(--state-error-bg);
+  --color-state-warning: var(--state-warning);
+  --color-state-warning-bg: var(--state-warning-bg);
+  --color-focus-ring: var(--focus-ring);
+
+  /* Radii */
+  --radius-wm-sm: var(--radius-sm);
+  --radius-wm-md: var(--radius-md);
+  --radius-wm-lg: var(--radius-lg);
+  --radius-wm-xl: var(--radius-xl);
+  --radius-wm-2xl: var(--radius-2xl);
+}
+
+/* ==========================================================================
+   Base Document Styles
+   ========================================================================== */
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: var(--text-body);
+    line-height: var(--leading-normal);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--brand-fuchsia);
+    color: var(--brand-fuchsia-fg);
+  }
+}
+
+/* ==========================================================================
+   Watermelon UI Utility Classes
+   ========================================================================== */
+
+.wm-glass {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.wm-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.wm-gradient-text {
+  background-image: linear-gradient(
+    115deg,
+    var(--brand-fuchsia-text) 0%,
+    var(--brand-electric-text) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@media (forced-colors: active) {
+  .wm-gradient-text {
+    background-image: none;
+    color: CanvasText;
+  }
+}
+
+/* Accessible Skeleton Shimmer (static fallback for reduced-motion) */
+@keyframes wm-skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.wm-skeleton {
+  background-color: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wm-skeleton {
+    background-image: linear-gradient(
+      90deg,
+      var(--bg-subtle) 0%,
+      color-mix(in oklch, var(--bg-elevated) 72%, var(--brand-electric) 8%) 50%,
+      var(--bg-subtle) 100%
+    );
+    background-size: 200% 100%;
+    animation: wm-skeleton-shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+/* Subtle Architectural Grid Pattern (8px / 32px cadence, edge-masked) */
+.cyber-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--border-subtle) 55%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--border-subtle) 55%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 70% at 50% 35%,
+    black 35%,
+    transparent 100%
+  );
+}

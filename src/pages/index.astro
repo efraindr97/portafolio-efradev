@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ScrollProgress } from '@/components/motion/MotionPrimitives';
+import { PreloaderMatrix } from '@/components/PreloaderMatrix';
+import { DevScene3D } from '@/components/DevScene3D';
+import { Navigation } from '@/components/Navigation';
+import { HeroSection } from '@/components/HeroSection';
+import { AboutBento } from '@/components/AboutBento';
+import { SkillsMatrix } from '@/components/SkillsMatrix';
+import { ProjectsShowcase } from '@/components/ProjectsShowcase';
+import { ContactSection } from '@/components/ContactSection';
+import { Footer } from '@/components/Footer';
+---
+
+<Layout>
+  <ScrollProgress client:idle />
+  <PreloaderMatrix client:load />
+
+  <div transition:persist="dev-scene-3d">
+    <DevScene3D client:only="react" />
+  </div>
+
+  <Navigation client:load />
+
+  <main class="relative z-10">
+    <HeroSection client:load />
+    <AboutBento client:visible />
+    <SkillsMatrix client:visible />
+    <ProjectsShowcase client:visible />
+    <ContactSection client:visible />
+  </main>
+
+  <Footer client:visible />
+</Layout>

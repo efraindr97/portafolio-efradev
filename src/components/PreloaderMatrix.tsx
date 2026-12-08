@@ -4,9 +4,8 @@ import { cn } from '@/lib/utils';
 
 type PreloaderPhase = 'idle' | 'crt' | 'matrix' | 'done';
 
-const SESSION_KEY = 'efraindev_intro_seen';
-const CRT_DURATION_MS = 2000;
-const MATRIX_DURATION_MS = 950;
+const CRT_DURATION_MS = 3500;
+const MATRIX_DURATION_MS = 1500;
 
 const CODE_LINES = [
   'const dev = "EfrainDev";',
@@ -57,22 +56,17 @@ export function PreloaderMatrix() {
 
   const totalChars = CODE_LINES.reduce((acc, line) => acc + line.length, 0);
 
-  const markSeenAndClose = useCallback(() => {
+  const closeIntro = useCallback(() => {
     if (rafRef.current !== null) {
       window.cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
-    }
-    try {
-      sessionStorage.setItem(SESSION_KEY, '1');
-    } catch {
-      // Ignore storage errors in restricted contexts
     }
     setPhase('done');
   }, []);
 
   const startIntro = useCallback(() => {
     if (prefersReducedMotionNow()) {
-      markSeenAndClose();
+      closeIntro();
       return;
     }
     setProgress(0);
@@ -80,19 +74,11 @@ export function PreloaderMatrix() {
     setMatrixOpacity(1);
     setMatrixScale(1);
     setPhase('crt');
-  }, [markSeenAndClose]);
+  }, [closeIntro]);
 
-  // Initial launch check + replay listener
+  // Launch on every page load / reload (F5) + replay listener
   useEffect(() => {
-    const reduced = prefersReducedMotionNow();
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SESSION_KEY) === '1';
-    } catch {
-      seen = false;
-    }
-
-    if (!reduced && !seen) {
+    if (!prefersReducedMotionNow()) {
       startIntro();
     } else {
       setPhase('done');
@@ -114,15 +100,15 @@ export function PreloaderMatrix() {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        markSeenAndClose();
+        closeIntro();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [phase, markSeenAndClose]);
+  }, [phase, closeIntro]);
 
-  // Phase 1: 2.0s Pixel CRT typing & progress bar
+  // Phase 1: 3.5s Pixel CRT typing & progress bar
   useEffect(() => {
     if (phase !== 'crt') return;
 
@@ -154,18 +140,18 @@ export function PreloaderMatrix() {
     };
   }, [phase, totalChars]);
 
-  // Phase 2: ~0.95s Full-screen Fuchsia & Electric Blue Matrix Pop-in Canvas
+  // Phase 2: 1.5s Full-screen Fuchsia & Electric Blue Matrix Pop-in Canvas
   useEffect(() => {
     if (phase !== 'matrix') return;
     const canvas = canvasRef.current;
     if (!canvas) {
-      markSeenAndClose();
+      closeIntro();
       return;
     }
 
     const ctx = canvas.getContext('2d');
     if (!ctx) {
-      markSeenAndClose();
+      closeIntro();
       return;
     }
 
@@ -292,7 +278,7 @@ export function PreloaderMatrix() {
       if (t < 1) {
         rafRef.current = window.requestAnimationFrame(render);
       } else {
-        markSeenAndClose();
+        closeIntro();
       }
     };
 
@@ -307,7 +293,7 @@ export function PreloaderMatrix() {
         rafRef.current = null;
       }
     };
-  }, [phase, markSeenAndClose]);
+  }, [phase, closeIntro]);
 
   if (phase === 'idle' || phase === 'done') {
     return null;
@@ -347,7 +333,7 @@ export function PreloaderMatrix() {
       <button
         ref={skipBtnRef}
         type="button"
-        onClick={markSeenAndClose}
+        onClick={closeIntro}
         className={cn(
           'fixed top-5 right-5 z-[95] inline-flex min-h-11 items-center gap-2 rounded-xl',
           'border border-[#00d4ff]/45 bg-[#121633]/90 px-4 py-2.5 text-sm font-semibold text-[#f4f5ff]',
